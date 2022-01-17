@@ -1,0 +1,78 @@
+The current schema allows for querying and inserting to clickhouse via cLoki
+
+A complete schema for querying and insertion can be found below:
+```graphql
+query ready {
+  ready {
+    capabilities {
+      LIVE_mode
+    }
+  }
+
+  hello {
+    capabilities {
+      LIVE_mode
+    }
+  }
+
+  labels{
+    data
+  }
+  http: label(name:"http"){
+    data
+  }
+  service: label(name:"serviceName"){
+    data
+  }
+
+  query_range (query:"{http=\"correct\"}", start:1642186328498000000, end:1642187228498000000, limit:1000) {
+    status
+    data {
+      resultType
+      result {
+        stream
+        values {
+          timestamp
+          value
+        }
+      }
+    }
+  }
+
+  query (query:"{http=\"correct\"}", time:1000) {
+    status
+    data {
+      resultType
+      result {
+        stream
+        values {
+          timestamp
+          value
+        }
+      }
+    }
+  }
+}
+
+mutation {
+  addData(tags: [{
+      key: "graphQL",
+      value: "test"
+    },
+    {
+      key: "test",
+      value: "log"
+      }], data: "{\"logId\":\"test123\",\"value\":12}") {
+    status
+    data {
+      result {
+        stream 
+        values {
+          timestamp
+          value
+        }
+      }
+    }
+  }
+}
+```
